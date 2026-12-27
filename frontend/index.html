@@ -535,6 +535,12 @@ input::placeholder {
         .container{ padding:30px 20px 26px; }
         .price{ font-size:40px; }
     }
+    [hidden]{ display:none !important; }
+    .form-error{
+        margin:16px 0 0; padding:12px 14px; border-radius:10px; text-align:center;
+        font-size:13.5px; line-height:1.5; color:#ffb4b4;
+        background:rgba(255,107,107,.08); border:1px solid rgba(255,107,107,.35);
+    }
 </style>
 </head>
 
@@ -544,12 +550,12 @@ input::placeholder {
 <div class="glow-amber"></div>
 <div class="glow-cyan"></div>
 
-{% if predicted_price is defined %}
+
 
     <!-- ============================================================
          RESULT PAGE — SHOWROOM REVEAL
     ============================================================= -->
-    <section class="reveal-stage">
+    <section class="reveal-stage" id="resultView" hidden>
         <div class="reveal-panel">
 
             <span class="reveal-badge"><span class="dot"></span>Valuation Complete</span>
@@ -566,17 +572,17 @@ input::placeholder {
 
             <div class="price-block">
                 <div class="price-label">Predicted Price</div>
-                <div class="price" data-target="{{ predicted_price }}" id="priceValue">₹0.00 lakhs</div>
+                <div class="price" id="priceValue">₹0.00 lakhs</div>
                 <p class="price-note">Estimated market value of your used car</p>
             </div>
 
-            <a href="/" class="back-button">↺ Predict Another Car</a>
+            <a href="#" class="back-button" id="backBtn">↺ Predict Another Car</a>
 
             <p class="disclaimer">Powered by advanced machine learning and real-world market data, this estimate reveals your car’s potential value with intelligent, data-driven precision.</p>
         </div>
     </section>
 
-{% else %}
+<div id="homeView">
 
     <!-- ============================================================
          HOME PAGE — HERO + VALUATION CONSOLE
@@ -657,38 +663,28 @@ input::placeholder {
                     <div class="header-divider"></div>
                 </div>
 
-                <form action="/predict" method="POST" id="predictForm">
+                <form id="predictForm">
 
                     <div class="section-title"><span class="idx">01</span> Basic Car Information</div>
 
                     <div class="form-group">
                         <label>Car Brand</label>
-                        <input type="text" name="brand" placeholder="Example: Maruti" required>
+                        <select name="brand" id="f_brand" required><option value="">Select Brand</option></select>
                     </div>
 
                     <div class="form-group">
                         <label>Car Model</label>
-                        <input type="text" name="model" placeholder="Example: Swift" required>
+                        <select name="model" id="f_model" required><option value="">Select Model</option></select>
                     </div>
 
                     <div class="form-group">
                         <label>Variant</label>
-                        <input type="text" name="variant" placeholder="Example: VXI" required>
+                        <select name="variant" id="f_variant" required><option value="">Select Variant</option></select>
                     </div>
 
                     <div class="form-group">
                         <label>Body Type</label>
-                        <select name="body_type" required>
-                            <option value="">Select Body Type</option>
-                            <option value="Hatchback">Hatchback</option>
-                            <option value="Sedan">Sedan</option>
-                            <option value="SUV">SUV</option>
-                            <option value="MUV">MUV</option>
-                            <option value="Coupe">Coupe</option>
-                            <option value="Convertible">Convertible</option>
-                            <option value="Wagon">Wagon</option>
-                            <option value="Pickup">Pickup</option>
-                        </select>
+                        <select name="body_type" id="f_body_type" required><option value="">Select Body Type</option></select>
                     </div>
 
                     <div class="form-group">
@@ -706,23 +702,12 @@ input::placeholder {
 
                     <div class="form-group">
                         <label>Fuel Type</label>
-                        <select name="fuel_type" required>
-                            <option value="">Select Fuel Type</option>
-                            <option value="Petrol">Petrol</option>
-                            <option value="Diesel">Diesel</option>
-                            <option value="CNG">CNG</option>
-                            <option value="Electric">Electric</option>
-                            <option value="LPG">LPG</option>
-                        </select>
+                        <select name="fuel_type" id="f_fuel_type" required><option value="">Select Fuel Type</option></select>
                     </div>
 
                     <div class="form-group">
                         <label>Transmission</label>
-                        <select name="transmission" required>
-                            <option value="">Select Transmission</option>
-                            <option value="Manual">Manual</option>
-                            <option value="Automatic">Automatic</option>
-                        </select>
+                        <select name="transmission" id="f_transmission" required><option value="">Select Transmission</option></select>
                     </div>
 
                     <div class="form-group">
@@ -766,15 +751,7 @@ input::placeholder {
 
                     <div class="form-group">
                         <label>Owner Type</label>
-                        <select name="owner_type" required>
-                            <option value="">Select Owner Type</option>
-                            <option value="First Owner">First Owner</option>
-                            <option value="Second Owner">Second Owner</option>
-                            <option value="Third Owner">Third Owner</option>
-                            <option value="Fourth & Above Owner">
-                                Fourth &amp; Above Owner
-                            </option>
-                        </select>
+                        <select name="owner_type" id="f_owner_type" required><option value="">Select Owner Type</option></select>
                     </div>
 
                     <div class="form-group">
@@ -788,10 +765,7 @@ input::placeholder {
 
                     <div class="form-group">
                         <label>Color</label>
-                        <input type="text"
-                               name="color"
-                               placeholder="Example: White"
-                               required>
+                        <select name="color" id="f_color" required><option value="">Select Color</option></select>
                     </div>
 
                     <div class="form-group">
@@ -805,32 +779,17 @@ input::placeholder {
 
                     <div class="form-group">
                         <label>Insurance Type</label>
-                        <select name="insurance_type" required>
-                            <option value="">Select Insurance Type</option>
-                            <option value="Comprehensive">Comprehensive</option>
-                            <option value="Third Party">Third Party</option>
-                            <option value="Zero Dep">Zero Dep</option>
-                            <option value="Not Available">Not Available</option>
-                        </select>
+                        <select name="insurance_type" id="f_insurance_type" required><option value="">Select Insurance Type</option></select>
                     </div>
 
                     <div class="form-group">
                         <label>Service History</label>
-                        <select name="service_history" required>
-                            <option value="">Select Service History</option>
-                            <option value="Full">Full</option>
-                            <option value="Partial">Partial</option>
-                            <option value="None">None</option>
-                        </select>
+                        <select name="service_history" id="f_service_history" required><option value="">Select Service History</option></select>
                     </div>
 
                     <div class="form-group">
                         <label>Registration Type</label>
-                        <select name="registration_type" required>
-                            <option value="">Select Registration Type</option>
-                            <option value="Individual">Individual</option>
-                            <option value="Commercial">Commercial</option>
-                        </select>
+                        <select name="registration_type" id="f_registration_type" required><option value="">Select Registration Type</option></select>
                     </div>
 
                     <div class="form-group">
@@ -847,23 +806,17 @@ input::placeholder {
 
                     <div class="form-group">
                         <label>State</label>
-                        <input type="text"
-                               name="state"
-                               placeholder="Example: West Bengal"
-                               required>
+                        <select name="state" id="f_state" required><option value="">Select State</option></select>
                     </div>
 
                     <div class="form-group">
                         <label>City</label>
-                        <input type="text"
-                               name="city"
-                               placeholder="Example: Kolkata"
-                               required>
+                        <select name="city" id="f_city" required><option value="">Select City</option></select>
                     </div>
 
                     <div class="form-group">
                         <label>Is Metro City?</label>
-                        <select name="is_metro_city" required>
+                        <select name="is_metro_city" id="f_is_metro_city" required>
                             <option value="">Select</option>
                             <option value="Yes">Yes</option>
                             <option value="No">No</option>
@@ -875,124 +828,200 @@ input::placeholder {
                         Predict Car Price →
                     </button>
 
+                <p class="form-error" id="formError" role="alert" hidden></p>
                 </form>
             </div>
         </div>
     </main>
 
-{% endif %}
+</div>
 
+<script src="config.js"></script>
+<script src="options.js"></script>
 <script>
 (function () {
+
+    var O = window.CAR_OPTIONS || {};
+    var API = String(window.API_URL || '').replace(/\/+$/, '');
 
     /* ---------- image library used to illustrate the predicted car ---------- */
     var CAR_IMAGES = {
         "Hatchback":   { url: "https://images.unsplash.com/photo-1547500393-96e64b79e788?auto=format&fit=crop&w=1200&q=80" },
         "Sedan":       { url: "https://images.unsplash.com/photo-1764605206511-7a649d9df63b?auto=format&fit=crop&w=1200&q=80" },
         "SUV":         { url: "https://images.unsplash.com/photo-1547559418-8d7437f53b5b?auto=format&fit=crop&w=1200&q=80" },
-        "MUV":         { url: "https://images.unsplash.com/photo-1547559418-8d7437f53b5b?auto=format&fit=crop&w=1200&q=80" },
-        "Coupe":       { url: "https://images.unsplash.com/photo-1733702868642-7a85765a0b3f?auto=format&fit=crop&w=1200&q=80" },
-        "Convertible": { url: "https://images.unsplash.com/photo-1654983295971-959d746d877f?auto=format&fit=crop&w=1200&q=80" },
-        "Wagon":       { url: "https://images.unsplash.com/photo-1764605206511-7a649d9df63b?auto=format&fit=crop&w=1200&q=80" },
-        "Pickup":      { url: "https://images.unsplash.com/photo-1666873660032-b8b6f37e4ba4?auto=format&fit=crop&w=1200&q=80" }
+        "MUV":         { url: "https://images.unsplash.com/photo-1547559418-8d7437f53b5b?auto=format&fit=crop&w=1200&q=80" }
     };
     var DEFAULT_IMAGE = "https://images.unsplash.com/photo-1767907571229-01cf4ba03590?auto=format&fit=crop&w=1200&q=80";
-    var STORAGE_KEY = "ucp_last_submission";
 
     var form = document.getElementById('predictForm');
     var formContainer = document.getElementById('formContainer');
     var submitBtn = document.getElementById('submitBtn');
+    var errorEl = document.getElementById('formError');
+    var homeView = document.getElementById('homeView');
+    var resultView = document.getElementById('resultView');
+    var SUBMIT_LABEL = submitBtn ? submitBtn.textContent.trim() : 'Predict Car Price →';
 
-    /* ---------- capture form values right before navigating away, so the
-       result page can illustrate the predicted car (the server only
-       returns the price, not the inputs) ---------- */
-    if (form && formContainer) {
-        form.addEventListener('submit', function (e) {
-            if (formContainer.classList.contains('is-leaving')) {
-                return; // already animating out, let the delayed submit go through
-            }
-            e.preventDefault();
+    /* ---------- dropdowns: filled from options.js (taken from the training data) ---------- */
+    function fill(id, values, keepFirst) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var first = el.options[0];
+        el.innerHTML = '';
+        el.appendChild(first);
+        (values || []).forEach(function (v) {
+            var o = document.createElement('option');
+            o.value = v; o.textContent = v;
+            el.appendChild(o);
+        });
+    }
+    function val(name) { return form && form.elements[name] ? form.elements[name].value : ''; }
 
-            try {
-                var snapshot = {
-                    brand: form.brand ? form.brand.value : '',
-                    model: form.model ? form.model.value : '',
-                    body_type: form.body_type ? form.body_type.value : ''
-                };
-                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
-            } catch (err) { /* sessionStorage unavailable - ignore, fallback image will be used */ }
+    fill('f_brand', Object.keys(O.brand_models || {}).sort());
+    fill('f_model', []);
+    fill('f_variant', O.variants);
+    fill('f_body_type', O.body_types);
+    fill('f_fuel_type', O.fuel_types);
+    fill('f_transmission', O.transmissions);
+    fill('f_owner_type', O.owner_types);
+    fill('f_color', O.colors);
+    fill('f_insurance_type', O.insurance_types);
+    fill('f_service_history', O.service_histories);
+    fill('f_registration_type', O.registration_types);
+    fill('f_state', Object.keys(O.state_cities || {}).sort());
+    fill('f_city', []);
 
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Calculating...';
-            }
-
-            formContainer.classList.add('is-leaving');
-
-            setTimeout(function () {
-                form.submit();
-            }, 480);
+    if (form) {
+        form.elements['brand'].addEventListener('change', function () {
+            fill('f_model', (O.brand_models || {})[this.value] || []);
+        });
+        form.elements['model'].addEventListener('change', function () {
+            var body = (O.body_by_model || {})[this.value];
+            if (body) form.elements['body_type'].value = body;
+        });
+        form.elements['state'].addEventListener('change', function () {
+            fill('f_city', (O.state_cities || {})[this.value] || []);
+            form.elements['is_metro_city'].value = '';
+        });
+        form.elements['city'].addEventListener('change', function () {
+            var m = (O.city_metro || {})[this.value];
+            if (m !== undefined) form.elements['is_metro_city'].value = m ? 'Yes' : 'No';
         });
     }
 
-    /* ---------- result page: reveal the matched car photo ---------- */
-    var img = document.getElementById('predictedCarImg');
-    var frame = document.getElementById('carPhotoFrame');
-    var caption = document.getElementById('carCaption');
-
-    if (img && frame) {
-        var snapshot = {};
-        try {
-            snapshot = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
-        } catch (err) { snapshot = {}; }
-
-        var match = CAR_IMAGES[snapshot.body_type];
-        var chosenUrl = match ? match.url : DEFAULT_IMAGE;
-
-        var captionText;
-        if (snapshot.brand && snapshot.model) {
-            captionText = snapshot.brand + ' ' + snapshot.model + (snapshot.body_type ? ' — ' + snapshot.body_type : '');
-        } else if (snapshot.body_type) {
-            captionText = 'Representative ' + snapshot.body_type;
-        } else {
-            captionText = 'Representative vehicle';
-        }
-        if (caption) { caption.textContent = captionText; }
-
-        var reveal = function () {
-            requestAnimationFrame(function () {
-                frame.classList.add('is-shown');
-            });
-        };
-
-        img.addEventListener('load', reveal, { once: true });
-        img.addEventListener('error', function () {
-            img.src = DEFAULT_IMAGE;
-        }, { once: true });
-
-        img.src = chosenUrl;
-        // in case the image loads from cache before the listener attaches
-        if (img.complete && img.naturalWidth > 0) { reveal(); }
+    /* ---------- switching between the form and the result ---------- */
+    function showError(msg) {
+        if (!errorEl) return;
+        errorEl.textContent = msg;
+        errorEl.hidden = !msg;
     }
 
-    /* ---------- animated price count-up ---------- */
-    var priceEl = document.getElementById('priceValue');
-    if (priceEl) {
-        var target = parseFloat(priceEl.getAttribute('data-target')) || 0;
-        var duration = 1000;
-        var startTime = null;
+    function resetButton() {
+        if (!submitBtn) return;
+        submitBtn.disabled = false;
+        submitBtn.textContent = SUBMIT_LABEL;
+    }
 
+    function showResult(price, snapshot) {
+        homeView.hidden = true;
+        resultView.hidden = false;
+        window.scrollTo(0, 0);
+
+        /* representative photo */
+        var img = document.getElementById('predictedCarImg');
+        var frame = document.getElementById('carPhotoFrame');
+        var caption = document.getElementById('carCaption');
+        frame.classList.remove('is-shown');
+        var match = CAR_IMAGES[snapshot.body_type];
+        var captionText = snapshot.brand && snapshot.model
+            ? snapshot.brand + ' ' + snapshot.model + (snapshot.body_type ? ' — ' + snapshot.body_type : '')
+            : 'Representative vehicle';
+        if (caption) caption.textContent = captionText;
+        var reveal = function () { requestAnimationFrame(function () { frame.classList.add('is-shown'); }); };
+        img.onload = reveal;
+        img.onerror = function () { img.onerror = null; img.src = DEFAULT_IMAGE; };
+        img.src = match ? match.url : DEFAULT_IMAGE;
+        if (img.complete && img.naturalWidth > 0) reveal();
+
+        /* animated price count-up */
+        var priceEl = document.getElementById('priceValue');
+        var target = parseFloat(price) || 0;
+        var duration = 1000, startTime = null;
+        priceEl.textContent = '₹0.00 lakhs';
         function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-
-        function step(timestamp) {
-            if (!startTime) startTime = timestamp;
-            var progress = Math.min((timestamp - startTime) / duration, 1);
-            var eased = easeOutCubic(progress);
-            var current = target * eased;
-            priceEl.textContent = '₹' + current.toFixed(2) + ' lakhs';
-            if (progress < 1) { requestAnimationFrame(step); }
+        function step(ts) {
+            if (!startTime) startTime = ts;
+            var p = Math.min((ts - startTime) / duration, 1);
+            priceEl.textContent = '₹' + (target * easeOutCubic(p)).toFixed(2) + ' lakhs';
+            if (p < 1) requestAnimationFrame(step);
         }
-        setTimeout(function(){ requestAnimationFrame(step); }, 550);
+        setTimeout(function () { requestAnimationFrame(step); }, 550);
+    }
+
+    function showForm() {
+        resultView.hidden = true;
+        homeView.hidden = false;
+        formContainer.classList.remove('is-leaving');
+        resetButton();
+        showError('');
+        var c = document.getElementById('console');
+        if (c) c.scrollIntoView();
+    }
+
+    var backBtn = document.getElementById('backBtn');
+    if (backBtn) backBtn.addEventListener('click', function (e) { e.preventDefault(); showForm(); });
+
+    /* ---------- send the form to the Render backend ---------- */
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            showError('');
+
+            if (!API || API.indexOf('YOUR-RENDER') !== -1) {
+                showError('The backend link is not set yet. Open config.js and put your Render URL in it.');
+                return;
+            }
+
+            var payload = {};
+            Array.prototype.forEach.call(form.elements, function (el) {
+                if (el.name) payload[el.name] = el.value;
+            });
+            var snapshot = { brand: payload.brand, model: payload.model, body_type: payload.body_type };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Calculating...';
+            var wakeTimer = setTimeout(function () {
+                submitBtn.textContent = 'Waking up the server… first request can take ~1 minute';
+            }, 5000);
+
+            var controller = new AbortController();
+            var abortTimer = setTimeout(function () { controller.abort(); }, 120000);
+
+            fetch(API + '/api/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            })
+            .then(function (res) {
+                return res.json().catch(function () { return {}; }).then(function (data) {
+                    if (!res.ok) throw new Error(data.error || 'The server could not predict this car.');
+                    return data;
+                });
+            })
+            .then(function (data) {
+                formContainer.classList.add('is-leaving');
+                setTimeout(function () { showResult(data.predicted_price, snapshot); }, 400);
+            })
+            .catch(function (err) {
+                resetButton();
+                showError(err.name === 'AbortError'
+                    ? 'The server took too long to answer. Please try again.'
+                    : (err.message === 'Failed to fetch'
+                        ? 'Could not reach the server. Check your internet connection and try again.'
+                        : err.message));
+            })
+            .finally(function () { clearTimeout(wakeTimer); clearTimeout(abortTimer); });
+        });
     }
 
     /* ---------- click ripple for submit + back buttons ---------- */
@@ -1010,8 +1039,8 @@ input::placeholder {
             setTimeout(function () { ripple.remove(); }, 650);
         });
     }
-    attachRipple(document.getElementById('submitBtn'));
-    attachRipple(document.querySelector('.back-button'));
+    attachRipple(submitBtn);
+    attachRipple(backBtn);
 
     /* ---------- staggered reveal of form sections + gauges on scroll ---------- */
     var revealTargets = document.querySelectorAll('.section-title, .form-group, .gauge');
@@ -1022,8 +1051,7 @@ input::placeholder {
                     var el = entry.target;
                     if (el.classList.contains('gauge')) {
                         var fill = parseFloat(el.getAttribute('data-fill')) || 0.75;
-                        var circumference = 326.7;
-                        el.style.setProperty('--offset', (circumference * (1 - fill)).toFixed(1));
+                        el.style.setProperty('--offset', (326.7 * (1 - fill)).toFixed(1));
                     } else {
                         var delay = Array.prototype.indexOf.call(
                             el.parentElement.querySelectorAll('.section-title, .form-group'), el
@@ -1040,8 +1068,8 @@ input::placeholder {
         revealTargets.forEach(function (el) {
             el.classList.add('in-view');
             if (el.classList.contains('gauge')) {
-                var fill = parseFloat(el.getAttribute('data-fill')) || 0.75;
-                el.style.setProperty('--offset', (326.7 * (1 - fill)).toFixed(1));
+                var f = parseFloat(el.getAttribute('data-fill')) || 0.75;
+                el.style.setProperty('--offset', (326.7 * (1 - f)).toFixed(1));
             }
         });
     }
